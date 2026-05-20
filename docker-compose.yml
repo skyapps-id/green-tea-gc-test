@@ -1,0 +1,36 @@
+services:
+  gtgc:
+    build:
+      context: .
+      dockerfile: Dockerfile.gtgc
+    container_name: green-tea-gc
+    ports:
+      - "8090:8080"
+    environment:
+      - PORT=:8080
+      - GOMEMLIMIT=80MiB
+      - GOGC=100
+      - GOMAXPROCS=2
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+          cpus: "2.0"
+
+  gc-prev:
+    build:
+      context: .
+      dockerfile: Dockerfile.default
+    container_name: default-gc
+    ports:
+      - "8081:8081"
+    environment:
+      - PORT=:8081
+      - GOMEMLIMIT=80MiB
+      - GOGC=100
+      - GOMAXPROCS=2
+    deploy:
+      resources:
+        limits:
+          memory: 192M
+          cpus: "2.0"
